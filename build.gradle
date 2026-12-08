@@ -63,6 +63,12 @@ def minecraftTargets = [
 		loader: '0.19.5', fabricApi: '0.161.0+26.3',
 		clothConfig: '26.3.159', modMenu: '21.0.0-beta.1', modVersion: '1.4',
 		legacy: false
+	],
+	'26.4': [
+		minecraft: '26.4', java: 25,
+		loader: '0.20.1', fabricApi: '0.169.2+26.4',
+		clothConfig: '26.3.161', modMenu: '22.0.0-beta.2', modVersion: '1.4',
+		legacy: false
 	]
 ]
 
@@ -155,7 +161,7 @@ subprojects {
 		}
 	} else {
 		javaDirectories << rootProject.file('src/modern/java')
-		javaDirectories << rootProject.file(target.minecraft == '26.3' ? 'src/modern-26.3/java' : 'src/modern-pre-26.3/java')
+		javaDirectories << rootProject.file(['26.3', '26.4'].contains(target.minecraft) ? 'src/modern-26.3/java' : 'src/modern-pre-26.3/java')
 	}
 
 	javaDirectories << project.file('src/main/java')

@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "mix.cinematiczoom.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AbstractClientPlayerMixin",
+		"CameraMixin",
+		"GuiMixin",
+		"MinecraftMixin",
+		"MouseMixin",
+		"OptionsMixin",
+		"SpyglassOverlayMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
