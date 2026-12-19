@@ -4,6 +4,7 @@ import com.mojang.blaze3d.Blaze3D;
 import mix.cinematiczoom.ZoomManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,6 +22,11 @@ public abstract class MouseMixin {
 
     @Unique private double cinematiczoom$lastInertiaTime;
 
+    @ModifyExpressionValue(method = "turnPlayer(D)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Options;smoothCamera:Z"))
+    private boolean cinematiczoom$smoothMouseDuringZoom(boolean vanillaSmoothCamera) {
+        return ZoomManager.shouldSmoothCamera(vanillaSmoothCamera);
+    }
+
     @Inject(method = "onScroll(JDD)V", at = @At("HEAD"), cancellable = true)
     private void cinematiczoom$onScroll(long window, double horizontal, double vertical, CallbackInfo ci) {
         if (minecraft.screen != null) return;
@@ -32,7 +38,7 @@ public abstract class MouseMixin {
 
     @Inject(method = "handleAccumulatedMovement()V", at = @At("TAIL"))
     private void cinematiczoom$continueInertia(CallbackInfo ci) {
-        if (!isMouseGrabbed() && minecraft.player != null && (ZoomManager.isZoomActive() || minecraft.options.smoothCamera)) {
+        if (!isMouseGrabbed() && minecraft.player != null && ZoomManager.shouldSmoothCamera(minecraft.options.smoothCamera)) {
             double now = Blaze3D.getTime();
             double dt = now - cinematiczoom$lastInertiaTime;
             cinematiczoom$lastInertiaTime = now;

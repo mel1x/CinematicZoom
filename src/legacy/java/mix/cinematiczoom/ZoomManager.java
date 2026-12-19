@@ -10,7 +10,6 @@ import org.lwjgl.glfw.GLFW;
 public final class ZoomManager {
     private static final ZoomController ZOOM = new ZoomController();
 
-    private static boolean smoothCameraForcedByUs;
     private static boolean toggled;
     private static boolean wasKeyDown;
 
@@ -94,6 +93,11 @@ public final class ZoomManager {
         return ZOOM.isActive();
     }
 
+    /** Keep vanilla camera settings untouched; apply zoom smoothing only to mouse motion. */
+    public static boolean shouldSmoothCamera(boolean vanillaSmoothCamera) {
+        return vanillaSmoothCamera || (ZOOM.isRequested() && ZoomConfig.INSTANCE.enableCinematicCamera);
+    }
+
     public static boolean suppressVanillaSpyglass() {
         return ZoomConfig.INSTANCE.spyglassOnly;
     }
@@ -121,17 +125,9 @@ public final class ZoomManager {
 
     private static void acquireOverrides(MinecraftClient client) {
         HudController.acquire(client);
-        if (ZoomConfig.INSTANCE.enableCinematicCamera && !client.options.smoothCameraEnabled) {
-            client.options.smoothCameraEnabled = true;
-            smoothCameraForcedByUs = true;
-        }
     }
 
     private static void releaseOverrides(MinecraftClient client) {
         HudController.release(client);
-        if (smoothCameraForcedByUs) {
-            client.options.smoothCameraEnabled = false;
-            smoothCameraForcedByUs = false;
-        }
     }
 }

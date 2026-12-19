@@ -8,7 +8,6 @@ public final class ZoomManager {
     private static final ZoomController ZOOM = new ZoomController();
 
     private static boolean hudForcedByUs;
-    private static boolean smoothCameraForcedByUs;
     private static boolean toggled;
     private static boolean wasKeyDown;
 
@@ -72,6 +71,11 @@ public final class ZoomManager {
         return ZOOM.isActive();
     }
 
+    /** Keep vanilla camera settings untouched; apply zoom smoothing only to mouse motion. */
+    public static boolean shouldSmoothCamera(boolean vanillaSmoothCamera) {
+        return vanillaSmoothCamera || (ZOOM.isRequested() && ZoomConfig.INSTANCE.enableCinematicCamera);
+    }
+
     public static boolean suppressVanillaSpyglass() {
         return ZoomConfig.INSTANCE.spyglassOnly;
     }
@@ -98,20 +102,12 @@ public final class ZoomManager {
             client.options.hideGui = true;
             hudForcedByUs = true;
         }
-        if (ZoomConfig.INSTANCE.enableCinematicCamera && !client.options.smoothCamera) {
-            client.options.smoothCamera = true;
-            smoothCameraForcedByUs = true;
-        }
     }
 
     private static void releaseOverrides(Minecraft client) {
         if (hudForcedByUs) {
             client.options.hideGui = false;
             hudForcedByUs = false;
-        }
-        if (smoothCameraForcedByUs) {
-            client.options.smoothCamera = false;
-            smoothCameraForcedByUs = false;
         }
     }
 }

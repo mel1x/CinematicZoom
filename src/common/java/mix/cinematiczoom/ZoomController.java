@@ -85,6 +85,10 @@ final class ZoomController {
         return currentMultiplier;
     }
 
+    boolean isRequested() {
+        return active;
+    }
+
     boolean isActive() {
         return active || Math.abs(currentMultiplier - 1.0f) > 1e-4f;
     }
