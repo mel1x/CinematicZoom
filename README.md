@@ -8,16 +8,16 @@ Smooth cinematic zoom for Minecraft Fabric 1.20.1–26.4.1 with animated black b
 
 | Minecraft | Mod version | Java |
 | --- | --- | --- |
-| 1.20.1 | 1.4.1 | 17+ |
-| 1.21.1 | 1.4.1 | 21+ |
-| 1.21.2–1.21.4 | 1.4.1 | 21+ |
-| 1.21.5–1.21.6 | 1.4.1 | 21+ |
-| 1.21.7–1.21.8 | 1.4.1 | 21+ |
-| 1.21.9–1.21.11 | 1.4.1 | 21+ |
-| 26.1–26.1.2 | 1.4.1 | 25+ |
-| 26.2 | 1.4.1 | 25+ |
-| 26.3 | 1.4.1 | 25+ |
-| 26.4–26.4.1 | 1.4.1 | 25+ |
+| 1.20.1 | 1.5 | 17+ |
+| 1.21.1 | 1.5 | 21+ |
+| 1.21.2–1.21.4 | 1.5 | 21+ |
+| 1.21.5–1.21.6 | 1.5 | 21+ |
+| 1.21.7–1.21.8 | 1.5 | 21+ |
+| 1.21.9–1.21.11 | 1.5 | 21+ |
+| 26.1–26.1.2 | 1.5 | 25+ |
+| 26.2 | 1.5 | 25+ |
+| 26.3 | 1.5 | 25+ |
+| 26.4–26.4.1 | 1.5 | 25+ |
 
 All ports live on `main`. The Gradle build keeps shared logic in common source sets and adds only the API-specific classes required by each Minecraft version.
 
@@ -39,7 +39,7 @@ On Linux or macOS:
 
 The ten release JARs are collected in `build/libs/`. Range builds include the
 full supported interval in the filename, for example
-`cinematiczoom-1.21.2-1.21.4-1.4.1.jar`.
+`cinematiczoom-1.21.2-1.21.4-1.5.jar`.
 
 Build only one target when developing:
 
